@@ -33,7 +33,7 @@ func (t *Tank) RinseStop() error {
 }
 
 func (t *Tank) Rinsing() bool {
-	return t.reportActive
+	return t.valve
 }
 
 func (t *Tank) Flushed() bool {

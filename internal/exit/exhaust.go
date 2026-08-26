@@ -26,11 +26,10 @@ type Exit struct {
 	shearPos float64
 	taper    float64
 	shearOff float64
-	liftOK   bool
 }
 
 func New(tank *pickle.Tank, st *strip.Strip, store *store.FileStore, bus *event.Bus) *Exit {
-	return &Exit{tank: tank, strip: st, store: store, bus: bus, liftOK: true}
+	return &Exit{tank: tank, strip: st, store: store, bus: bus}
 }
 
 func (e *Exit) ExhaustEstablish() error {
