@@ -1,0 +1,12 @@
+.git
+.gitignore
+data
+evidence
+runner
+staging
+.verification-cache
+claude-exposure
+verify-exposure
+*.jsonl
+*.log
+*.tmp
