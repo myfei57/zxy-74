@@ -51,6 +51,12 @@ func (p *Pump) Start() error {
 }
 
 func (p *Pump) Resume() error {
+	// Resume shares the same level interlock as a cold start: a pump that
+	// was running before a restart must not spin up again against an
+	// unconfirmed (low) tank level, or it runs dry and burns its seal.
+	if err := p.StartGate(); err != nil {
+		return err
+	}
 	p.running = true
 	p.startedAt = time.Now()
 	if err := p.saveState(); err != nil {

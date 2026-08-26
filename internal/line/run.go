@@ -149,7 +149,7 @@ func (l *Line) SpliceAndRefresh(pos float64) error {
 }
 
 func (l *Line) StartAcidLoop(sample float64) error {
-	if err := l.pickle.LevelCheck(sample); err != nil {
+	if err := l.checkLevel(sample); err != nil {
 		l.seq.Record("level-check", err)
 		return err
 	}
@@ -320,10 +320,29 @@ func (l *Line) ReplenishAcid(volume, target float64) error {
 }
 
 func (l *Line) ResumeAcidLoop(sample float64) error {
-	if err := l.pickle.LevelCheck(sample); err != nil {
+	if err := l.checkLevel(sample); err != nil {
 		return err
 	}
 	return l.pump.Resume()
+}
+
+// checkLevel samples the tank level and keeps the audit alarm list in sync
+// with the level interlock: a level that drops below the minimum raises the
+// tank-level-low alarm (the one the operator sees), and recovery above the
+// minimum clears it. The pickle layer owns reportOK; this layer owns the
+// visible alarm because it holds the audit logger.
+func (l *Line) checkLevel(sample float64) error {
+	wasOK := l.pickle.LevelOK()
+	if err := l.pickle.LevelCheck(sample); err != nil {
+		return err
+	}
+	nowOK := l.pickle.LevelOK()
+	if !nowOK && wasOK {
+		l.audit.RaiseAlarm(pickle.AlarmLevelLow)
+	} else if nowOK && !wasOK {
+		l.audit.ClearAlarm(pickle.AlarmLevelLow)
+	}
+	return nil
 }
 
 func (l *Line) CalibrateAcid(offset float64) error {
