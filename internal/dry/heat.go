@@ -7,7 +7,7 @@ import (
 )
 
 func (d *Dryer) HeatGate() error {
-	if !d.heatArmed {
+	if d.exhaustOK == nil || !d.exhaustOK() {
 		return ErrNoExhaust
 	}
 	return nil

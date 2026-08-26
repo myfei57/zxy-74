@@ -19,11 +19,10 @@ type Dryer struct {
 	dew        float64
 	startedAt  time.Time
 	heatCycles int
-	heatArmed  bool
 }
 
 func New(exhaustOK func() bool, st *store.FileStore, bus *event.Bus) *Dryer {
-	return &Dryer{exhaustOK: exhaustOK, store: st, bus: bus, dew: -20, heatArmed: true}
+	return &Dryer{exhaustOK: exhaustOK, store: st, bus: bus, dew: -20}
 }
 
 func (d *Dryer) Heating() bool {

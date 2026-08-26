@@ -26,6 +26,9 @@ func (d *Dryer) DewGuard() error {
 }
 
 func (d *Dryer) HeatProfile(target float64) (float64, error) {
+	if err := d.HeatGate(); err != nil {
+		return 0, err
+	}
 	if err := d.DewGuard(); err != nil {
 		return 0, err
 	}
