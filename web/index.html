@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteelPickle 冷轧酸洗线控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>SteelPickle 冷轧酸洗线控制台</h1>
+  <span id="phase" class="badge">idle</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>产线状态</h2>
+    <dl class="grid">
+      <dt>卷号</dt><dd id="coil">-</dd>
+      <dt>带头位置</dt><dd id="head">0</dd>
+      <dt>对中</dt><dd id="aligned">未确认</dd>
+      <dt>焊接跟踪点</dt><dd id="track">0</dd>
+      <dt>张力设定</dt><dd id="tension">0</dd>
+      <dt>槽体液位</dt><dd id="level">0</dd>
+      <dt>喷淋</dt><dd id="rinsing">关</dd>
+      <dt>酸泵</dt><dd id="pump">停</dd>
+      <dt>烘干炉</dt><dd id="dry">停</dd>
+      <dt>带尾残酸</dt><dd id="tail">脏</dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>告警</h2>
+    <ul id="alarmList" class="alarms"></ul>
+  </section>
+  <section class="panel">
+    <h2>操作</h2>
+    <div class="ops">
+      <button data-op="weld-confirm">焊接并提速</button>
+      <button data-op="pump-start">启动酸循环</button>
+      <button data-op="dry-heat">烘干并换卷</button>
+      <button data-op="stop">停机</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>审计记录</h2>
+    <ol id="auditList" class="audit"></ol>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
